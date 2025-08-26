@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details</title>
+    <style>
+        body {
+            background-color: #0a2351; /* Custom Navy Blue */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 600px;
+            padding: 25px;
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #0a2351;
+            padding-bottom: 15px;
+        }
+        
+        .card-header h2 {
+            color: #0a2351;
+            margin: 0;
+            font-size: 28px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        
+        .detail-label {
+            flex: 0 0 120px;
+            font-weight: bold;
+            color: #0a2351;
+        }
+        
+        .detail-value {
+            flex: 1;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #0a2351;
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #051735;
+        }
+        
+        .btn-outline {
+            background-color: white;
+            color: #0a2351;
+            border: 1px solid #0a2351;
+        }
+        
+        .btn-outline:hover {
+            background-color: #f0f5ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <h2>{{data.movie_name}}</h2>
+        </div>
+        
+        <div class="movie-details">
+            <div class="detail-row">
+                <div class="detail-label">Director:</div>
+                <div class="detail-value">{{data.director}}</div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-label">Language:</div>
+                <div class="detail-value">{{data.language}}</div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-label">Genre:</div>
+                <div class="detail-value">{{data.genre}}</div>
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <a href="{% url 'movieupdate' data.id %}" class="btn btn-outline">Edit</a>
+            <a href="{% url 'movieread' %}" class="btn btn-primary">Back to List</a>
+        </div>
+    </div>
+</body>
+</html>

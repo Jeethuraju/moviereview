@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Review</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0a2351;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+        .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 1.5rem;
+        }
+        .page-title {
+            color: #0a2351;
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+        .card-body {
+            padding: 2rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #0a2351;
+            box-shadow: 0 0 0 0.25rem rgba(10, 35, 81, 0.25);
+        }
+        .btn-primary {
+            background-color: #0a2351;
+            border-color: #0a2351;
+            padding: 0.5rem 2rem;
+            font-weight: 500;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #071b3f;
+            border-color: #071b3f;
+        }
+        .error-text {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2 class="page-title">Add Your Review</h2>
+            </div>
+            <div class="card-body">
+                <form action="" method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label for="id_rating" class="form-label">Rating</label>
+                        <select class="form-select" id="id_rating" name="rating">
+                            <option value="" {% if not form.rating.value %}selected{% endif %}>Select a rating</option>
+                            <option value="1" {% if form.rating.value == 1 %}selected{% endif %}>1</option>
+                            <option value="2" {% if form.rating.value == 2 %}selected{% endif %}>2</option>
+                            <option value="3" {% if form.rating.value == 3 %}selected{% endif %}>3</option>
+                            <option value="4" {% if form.rating.value == 4 %}selected{% endif %}>4</option>
+                            <option value="5" {% if form.rating.value == 5 %}selected{% endif %}>5</option>
+                        </select>
+                        {% if form.rating.errors %}
+                            <div class="error-text">{{ form.rating.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="id_comment" class="form-label">Comment</label>
+                        <textarea name="comment" id="id_comment" rows="4" class="form-control" placeholder="Share your experience...">{{ form.comment.value|default:'' }}</textarea>
+                        {% if form.comment.errors %}
+                            <div class="error-text">{{ form.comment.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
